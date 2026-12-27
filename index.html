@@ -1,274 +1,382 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ran Bar Ilan — Internal Tools, Automation & AI</title>
-<meta name="description" content="Ran Bar Ilan, Lisbon. Internal tools developer and support automation specialist. Four years at Wolt building the tools support teams ran on.">
+<title>Ran Bar Ilan — Internal tools, automation, support operations</title>
+<meta name="description" content="Ran Bar Ilan, Lisbon. Four years at Wolt building the internal tools support teams ran on. Workbench, Python, TypeScript, React.">
 <style>
-:root{
-  --bg:#0b0f14; --bg2:#10161f; --card:#141c28; --card2:#182233;
-  --text:#e8eef6; --muted:#9fb0c3; --line:#243144;
-  --accent:#5ec8a5; --accent2:#6aa8ff; --chip:#1b2839;
-  --shadow:0 18px 50px rgba(0,0,0,.35);
-}
-html[data-theme="light"]{
-  --bg:#f6f8fb; --bg2:#eef3f8; --card:#ffffff; --card2:#f2f6fb;
-  --text:#16202e; --muted:#5a6b7f; --line:#dbe4ef;
-  --accent:#0e8a63; --accent2:#2563eb; --chip:#e8f0f8;
-  --shadow:0 18px 50px rgba(30,50,80,.12);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 60%),radial-gradient(800px 420px at -10% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%),var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--accent2);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
-.brand span{color:var(--accent)}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
-.links a{color:var(--muted)}
-.links a:hover{color:var(--text);text-decoration:none}
-button.theme{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
-.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center;padding:64px 0 44px}
-.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;margin:0 0 12px}
-h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
-.lede{font-size:1.18rem;color:var(--muted);margin:0 0 18px;max-width:38em}
-.lede strong{color:var(--text)}
-.personality{border-left:3px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);margin:22px 0}
-.personality strong{color:var(--text)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--text)}
-.btn:hover{text-decoration:none;border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#06231a}
-html[data-theme="light"] .btn.primary{color:#fff}
-.photo{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
-.photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:var(--bg2)}
-.photo figcaption{color:var(--muted);font-size:.92rem;margin-top:12px;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 54px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.stat b{display:block;font-size:1.7rem;line-height:1.1}
-.stat span{color:var(--muted);font-size:.92rem}
-section{padding:34px 0}
-h2{font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 24px;max-width:46em}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
-.card.featured{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.card h3{margin:0 0 8px;font-size:1.2rem}
-.card p{color:var(--muted);margin:0 0 12px}
-.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:.82rem;margin:0 6px 6px 0}
-.timeline{display:grid;gap:14px}
-.role{display:grid;grid-template-columns:190px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.role .when{color:var(--accent);font-weight:700;font-size:.92rem}
-.role h3{margin:0 0 6px}
-.role p,.role li{color:var(--muted)}
-.role ul{margin:8px 0 0;padding-left:18px}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skills .card p{margin:0}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 48px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr;padding-top:42px}
-  .photo{max-width:340px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .grid,.skills,.edu{grid-template-columns:1fr}
-  .role{grid-template-columns:1fr;gap:6px}
-  .links{display:none}
-}
+  :root{
+    --paper:#f7f3ea;
+    --ink:#191713;
+    --soft:#4c473e;
+    --faint:#8a8272;
+    --rule:#d8d0bf;
+    --green:#2e4a3a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Newsreader","Times New Roman",serif;
+    font-size:18px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+  .page{max-width:1180px;margin:0 auto;padding:0 28px 90px}
+
+  /* top line, like a newspaper masthead rule */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+    padding:26px 0 14px;border-bottom:3px double var(--ink);
+  }
+  .topbar .name{font-size:1.05rem;font-weight:bold;letter-spacing:.01em}
+  .topbar nav{display:flex;gap:26px;flex-wrap:wrap}
+  .topbar nav a{color:var(--ink);text-decoration:none}
+  .topbar nav a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+
+  /* opening: text left, photo right but lower, deliberately uneven */
+  .opening{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;padding:64px 0 20px}
+  .kicker{color:var(--green);margin:0 0 22px}
+  h1{
+    font-weight:normal;
+    font-size:clamp(2.6rem,6.2vw,4.6rem);
+    line-height:1.04;
+    letter-spacing:-.015em;
+    margin:0 0 28px;
+    max-width:11em;
+  }
+  h1 em{font-style:italic;color:var(--green)}
+  .standfirst{font-size:1.28rem;line-height:1.5;max-width:32em;margin:0 0 26px}
+  .standfirst strong{font-weight:bold}
+  .note{
+    border-top:1px solid var(--rule);
+    padding-top:18px;
+    max-width:34em;
+    color:var(--soft);
+    font-size:1.02rem;
+  }
+  .note p{margin:0 0 10px}
+  .note p:first-child{color:var(--ink);font-style:italic;font-size:1.08rem}
+  .contactline{margin-top:30px;font-size:1rem}
+  .contactline a{margin-right:22px}
+  figure.portrait{margin:88px 0 0}
+  figure.portrait img{
+    display:block;width:100%;aspect-ratio:4/5;object-fit:cover;
+    filter:grayscale(18%) sepia(8%);
+    border:1px solid var(--rule);
+  }
+  figcaption{color:var(--faint);font-size:.88rem;font-style:italic;margin-top:10px;line-height:1.45}
+
+  /* figures as a ruled table, not stat cards */
+  .figures{margin:56px 0 0;border-top:1px solid var(--ink)}
+  .figures table{width:100%;border-collapse:collapse}
+  .figures td{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+  .figures td.n{
+    font-size:2rem;line-height:1;width:190px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .figures td.what{color:var(--soft);max-width:36em}
+  .figures td.what b{color:var(--ink);font-weight:bold}
+
+  section{margin-top:96px}
+  .sec-head{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+  .sec-head .no{color:var(--green)}
+  h2{font-weight:normal;font-size:2.1rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+  .sec-intro{color:var(--soft);max-width:38em;margin:20px 0 36px;font-size:1.05rem}
+
+  /* experience as a ledger */
+  .job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:36px;padding:28px 0;border-bottom:1px solid var(--rule)}
+  .job .when{color:var(--faint);padding-top:6px}
+  .job h3{font-size:1.35rem;font-weight:bold;margin:0 0 4px}
+  .job .where{color:var(--green);font-style:italic;margin:0 0 14px}
+  .job ul{margin:0;padding-left:20px;color:var(--soft);max-width:44em}
+  .job li{margin-bottom:9px}
+  .job li b,.job p b{color:var(--ink)}
+  .job p{color:var(--soft);max-width:44em;margin:0}
+
+  /* workbench: the one big thing */
+  .feature{border-top:3px solid var(--green);padding-top:30px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
+  .feature h3{font-size:2.4rem;font-weight:normal;margin:6px 0 18px;line-height:1.1}
+  .feature h3 a{color:var(--ink);text-decoration:none}
+  .feature h3 a:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+  .feature p{color:var(--soft);max-width:38em;margin:0 0 16px}
+  .feature p.lead{color:var(--ink);font-size:1.15rem}
+  .spec{border-top:1px solid var(--rule)}
+  .spec div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+  .spec dt{color:var(--faint)}
+  .spec dd{margin:0;text-align:right}
+
+  /* smaller projects as text rows */
+  .rows{margin-top:64px}
+  .row{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:36px;padding:24px 0;border-top:1px solid var(--rule);align-items:baseline}
+  .row .kind{color:var(--faint);padding-top:4px}
+  .row h3{font-size:1.25rem;margin:0 0 6px;font-weight:bold}
+  .row p{color:var(--soft);margin:0;max-width:42em;font-size:1rem}
+  .row .go{text-align:right;font-size:.95rem;white-space:nowrap}
+
+  /* skills as a plain table */
+  table.skills{width:100%;border-collapse:collapse}
+  table.skills th{
+    text-align:left;font-weight:normal;color:var(--green);
+    padding:16px 24px 16px 0;border-bottom:1px solid var(--rule);
+    vertical-align:top;width:220px;
+  }
+  table.skills td{padding:16px 0;border-bottom:1px solid var(--rule);color:var(--soft);max-width:44em}
+  table.skills td b{color:var(--ink)}
+
+  .edu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
+  .edu h3{font-size:1.3rem;margin:0 0 8px}
+  .edu p{color:var(--soft);margin:0 0 30px;max-width:36em}
+  .edu .side{border-left:1px solid var(--rule);padding-left:28px;color:var(--soft)}
+  .edu .side p{margin:0 0 14px}
+
+  .closing{margin-top:110px;border-top:3px double var(--ink);padding-top:44px}
+  .closing h2{font-size:clamp(1.9rem,4vw,2.8rem);max-width:16em;line-height:1.2}
+  .closing p{color:var(--soft);max-width:38em;margin:22px 0 30px}
+  .closing .links{font-size:1.1rem;line-height:2}
+  .closing .links a{margin-right:30px}
+  footer{
+    margin-top:80px;padding-top:18px;border-top:1px solid var(--rule);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    color:var(--faint);font-size:.9rem;font-style:italic;
+  }
+
+  @media(max-width:860px){
+    body{font-size:17px}
+    .page{padding:0 20px 70px}
+    .opening{grid-template-columns:1fr;gap:36px;padding-top:44px}
+    figure.portrait{margin:0;max-width:360px}
+    .figures td.n{width:120px;font-size:1.6rem}
+    section{margin-top:72px}
+    .job{grid-template-columns:1fr;gap:8px}
+    .feature{grid-template-columns:1fr;gap:30px}
+    .row{grid-template-columns:1fr;gap:6px}
+    .row .go{text-align:left}
+    table.skills th{display:block;width:auto;border-bottom:none;padding-bottom:2px}
+    table.skills td{display:block;padding-top:2px}
+    .edu{grid-template-columns:1fr;gap:10px}
+    .edu .side{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:22px}
+    .topbar nav{gap:18px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">Ran Bar Ilan<span>.</span></a>
-    <nav class="links" aria-label="Sections">
-      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-    </nav>
-    <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Light</button>
-  </div>
-</header>
+<div class="page">
 
-<main id="top" class="wrap">
-  <div class="hero">
+  <div class="topbar">
+    <span class="name">Ran Bar Ilan</span>
+    <nav class="mono" aria-label="Sections">
+      <a href="#wolt">Wolt</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="mono" style="color:var(--faint)">Lisbon, Portugal</span>
+  </div>
+
+  <div class="opening">
     <div>
-      <p class="eyebrow">Lisbon, Portugal · EU citizen</p>
-      <h1>Internal tools.<br>Automation. AI.</h1>
-      <p class="lede">I am <strong>Ran Bar Ilan</strong>. For four years at <strong>Wolt</strong> I went from front-line support to building the internal tools and automations support teams ran on, promoted three times because those tools worked.</p>
-      <div class="personality">
-        <strong>I am really into making things efficient.</strong><br>
-        I am very organized, so my code needs to be structured and clear.
-        I like knowing my role in depth, so I can do it to a high standard.
-        I work seamlessly with AI, using it as a tool, not a cheat sheet, and I check its output before trusting it.
+      <p class="kicker mono">Internal tools · Automation · Support operations</p>
+      <h1>I build the tools support teams <em>actually run on.</em></h1>
+      <p class="standfirst">For four years at <strong>Wolt</strong> I went from front-line support to building the internal tools and automations behind it — promoted three times, because the tools worked and people used them.</p>
+      <div class="note">
+        <p>I am really into making things efficient.</p>
+        <p>I am very organized, so my code needs to be structured and clear. I like knowing my role in depth, so I can do it to a high standard. I work with AI every day, as a tool and not a cheat sheet, and I check its output before I trust it.</p>
       </div>
-      <div class="cta">
-        <a class="btn primary" href="mailto:barilanran@gmail.com">Email me</a>
-        <a class="btn" href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <p class="contactline">
+        <a href="mailto:barilanran@gmail.com">barilanran@gmail.com</a>
+        <a href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
     </div>
-    <figure class="photo">
+    <figure class="portrait">
       <img src="https://ranbri.github.io/images/profile.jpg" alt="Portrait of Ran Bar Ilan">
-      <figcaption>Support operations, internal tools, and AI-assisted development.</figcaption>
+      <figcaption>Ran Bar Ilan. Lisbon, EU citizen. English bilingual, Hebrew native.</figcaption>
     </figure>
   </div>
 
-  <div class="stats" aria-label="Highlights">
-    <div class="stat"><b>~60</b><span>customer interactions a day as a support associate</span></div>
-    <div class="stat"><b>250</b><span>support associates using my chat-transfer system</span></div>
-    <div class="stat"><b>30 → 60</b><span>associates per shift lead, helped enable by tooling</span></div>
-    <div class="stat"><b>4 years</b><span>at Wolt, four roles, three promotions</span></div>
+  <div class="figures">
+    <table>
+      <tr><td class="n">~60</td><td class="what">customer interactions a day as a support associate, <b>written and spoken</b>, in Intercom and Aircall</td></tr>
+      <tr><td class="n">250</td><td class="what">support associates using the <b>chat-transfer system</b> I built in Slack and Google Apps Script</td></tr>
+      <tr><td class="n">30 → 60</td><td class="what">associates one shift lead could look after, a span my tooling <b>helped enable</b></td></tr>
+      <tr><td class="n">4 yrs</td><td class="what">at Wolt, <b>four roles, three promotions</b>, each one earned by the tools from the role before</td></tr>
+    </table>
   </div>
 
-  <section id="work">
-    <h2>Wolt, 2022 to 2026</h2>
-    <p class="sub">Support and building were never separate jobs for me. I built tools nobody asked for, verified them with users and data, and when I was stuck I asked early, because clear instructions are part of being efficient.</p>
-    <div class="timeline">
-      <article class="role">
-        <div class="when">Dec 2025 – Nov 2026</div>
-        <div>
-          <h3>Support Automation Specialist</h3>
-          <ul>
-            <li>Built a Slack and Google Apps Script chat-transfer system used by about 250 support associates, with pooled lead approvals, live flags for transfer abuse and overload, and every action logged with a date.</li>
-            <li>Found multiple breaches in our internal operations site, including MongoDB injections and server errors, reported them, and got them fixed. I look beyond my own scope.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="role">
-        <div class="when">May – Nov 2025</div>
-        <div>
-          <h3>Shift Lead</h3>
-          <ul>
-            <li>Responsible for up to 150 associates per shift.</li>
-            <li>Built the Shift Lead toolbox in Google Sheets: buttons creating dashboards and views, live monitoring of every associate, and fast calculations, with guides so leads could run the shift without me.</li>
-            <li>Looker dashboards with AI-assisted SQL, and Datadog dashboards and alerts.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="role">
-        <div class="when">Apr 2024 – May 2025</div>
-        <div>
-          <h3>Special Projects Associate</h3>
-          <ul>
-            <li>Built a full internal-tools toolbox in Google Sheets: a prebuilt message builder, a dictionary and link page with a projects roster, and a feedback tool.</li>
-            <li>No API access, so I fed Looker data in with scheduled email packages and a routine refresh. Looker only updated every four hours, so the data was already hours old. I built around that limit instead of pretending it was real-time.</li>
-            <li>Intercom bot QA, submitting fixes and checking the bot against real conversations, plus KPI dashboards. Aircall admin, profiles, credentials, and access.</li>
-            <li>Tooling like this helped enable one shift lead to look after about 60 associates instead of about 30.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="role">
-        <div class="when">Jul 2022 – Apr 2024</div>
-        <div>
-          <h3>Customer Support Associate</h3>
-          <p>Front-line support in Intercom and Aircall, about 60 interactions a day, written and spoken. I started building efficiency improvements, which led to promotion into special projects. Go-to technical contact for my team, as in every team after it.</p>
-        </div>
-      </article>
-    </div>
+  <section id="wolt">
+    <div class="sec-head"><span class="no mono">01</span><h2>Wolt, 2022–2026</h2></div>
+    <p class="sec-intro">Support and building were never separate jobs for me. I built tools nobody asked for, verified them with users and data, and when I was stuck I asked early — clear instructions are part of being efficient.</p>
+
+    <article class="job">
+      <div class="when mono">Dec 2025 –<br>Nov 2026</div>
+      <div>
+        <h3>Support Automation Specialist</h3>
+        <p class="where">Wolt (DoorDash)</p>
+        <ul>
+          <li>Built a Slack and Google Apps Script <b>chat-transfer system used by about 250 support associates</b>: requests pooled for lead approval, live flags for transfer abuse and overload, every action logged with a date.</li>
+          <li>Found <b>multiple breaches in our internal operations site</b>, including MongoDB injections and server errors, reported them, and got them fixed. I look beyond my own scope.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when mono">May –<br>Nov 2025</div>
+      <div>
+        <h3>Shift Lead</h3>
+        <p class="where">Wolt (DoorDash)</p>
+        <ul>
+          <li>Responsible for <b>up to 150 associates per shift</b>.</li>
+          <li>Built the Shift Lead toolbox in Google Sheets: buttons that created dashboards and views, live monitoring of every associate, fast calculations — with guides, so leads could run the shift without me.</li>
+          <li>Looker dashboards with AI-assisted SQL for about 20 shift leads and 10 team leads. Datadog dashboards and alerts.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when mono">Apr 2024 –<br>May 2025</div>
+      <div>
+        <h3>Special Projects Associate</h3>
+        <p class="where">Wolt (DoorDash)</p>
+        <ul>
+          <li>A full internal-tools toolbox in Google Sheets: a prebuilt message builder, a dictionary and link page with a projects roster, a feedback tool.</li>
+          <li><b>No API access</b>, so I fed Looker data in through scheduled email packages and a routine refresh. Looker only updated every four hours, so the data was already hours old — past tense, not real-time. I built around that limit instead of pretending otherwise.</li>
+          <li>Intercom bot QA: checking the bot against real conversations and submitting fixes, plus KPI dashboards. Aircall admin — profiles, credentials, access.</li>
+          <li>Tooling like this helped enable one shift lead to look after about 60 associates instead of about 30.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when mono">Jul 2022 –<br>Apr 2024</div>
+      <div>
+        <h3>Customer Support Associate</h3>
+        <p class="where">Wolt (DoorDash)</p>
+        <p>Front-line support, about <b>60 interactions a day</b>. I started building efficiency improvements on the side, which is what got me promoted into special projects. Go-to technical contact for my team — as in every team after it.</p>
+      </div>
+    </article>
   </section>
 
   <section id="projects">
-    <h2>Projects</h2>
-    <p class="sub">Real use cases first. If I built it, I use it, test it, and debug it when it breaks.</p>
-    <div class="grid">
-      <article class="card featured">
-        <h3>Workbench</h3>
-        <p>An offline, self-hosted DIY project log I designed, built with Claude Code, and use daily. One page per build: materials, numbered steps, stock log, updates, notes, links, and attached files. Template import and export, a component catalog, LAN access from phone or tablet, and a Mac menu-bar launcher. It exists because DIY builds lose their notes, parts, and files. Workbench keeps each build in one place, on my own machine, with my own data.</p>
-        <p><span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">Claude Code</span><span class="tag">Self-hosted</span><span class="tag">Offline</span></p>
-        <a href="https://github.com/ranbri/workbench" target="_blank" rel="noopener">github.com/ranbri/workbench →</a>
+    <div class="sec-head"><span class="no mono">02</span><h2>Projects</h2></div>
+    <p class="sec-intro">Real use cases first. If I built it, I use it, test it, and debug it when it breaks.</p>
+
+    <article class="feature">
+      <div>
+        <p class="mono" style="color:var(--green);margin:0">The big one</p>
+        <h3><a href="https://github.com/ranbri/workbench" target="_blank" rel="noopener">Workbench</a></h3>
+        <p class="lead">An offline, self-hosted log for DIY builds. One page per project: materials, numbered steps, stock log, updates, notes, links, attached files.</p>
+        <p>It exists because builds lose their notes, parts, and files. Workbench keeps each build in one place, on my own machine, with my own data — no account, no internet once installed. I designed it, built it with Claude Code, and I use it daily, which means I also debug it when it breaks, including heavy AI output that needed real debugging before I trusted it.</p>
+        <p><a href="https://github.com/ranbri/workbench" target="_blank" rel="noopener">github.com/ranbri/workbench</a></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Stack</dt><dd>Node.js, JavaScript</dd></div>
+        <div><dt>Runs</dt><dd>Offline, self-hosted</dd></div>
+        <div><dt>Includes</dt><dd>Templates, component catalog</dd></div>
+        <div><dt>Access</dt><dd>LAN, phone and tablet</dd></div>
+        <div><dt>Launcher</dt><dd>Mac menu-bar app</dd></div>
+        <div><dt>Status</dt><dd>Used daily</dd></div>
+      </dl>
+    </article>
+
+    <div class="rows">
+      <article class="row">
+        <div class="kind mono">University · 10 credits</div>
+        <div>
+          <h3>HEP alignment scoring</h3>
+          <p>Implemented a published multiple-sequence-alignment quality score in Python: an AACH amino-acid hierarchy tree, per-column scoring with gap handling, FASTA parsing, CSV export, validated over about 400 alignments. The published data did not add up. I spotted it, asked my professor early, and he confirmed the data was wrong.</p>
+        </div>
+        <div class="go"><a href="https://github.com/ranbri/hep-alignment-scoring" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="card">
-        <h3>HEP alignment scoring</h3>
-        <p>10-credit university project in Python. Implemented a published multiple-sequence-alignment quality score: an AACH amino-acid hierarchy tree, per-column scoring with gap handling, FASTA parsing, and CSV export, validated over about 400 alignments. The published data did not add up. I spotted it, asked my professor early, and he confirmed the data was wrong.</p>
-        <p><span class="tag">Python</span><span class="tag">Bioinformatics</span><span class="tag">Algorithms</span></p>
-        <a href="https://github.com/ranbri/hep-alignment-scoring" target="_blank" rel="noopener">View on GitHub →</a>
+
+      <article class="row">
+        <div class="kind mono">University · 6 credits</div>
+        <div>
+          <h3>Bat movement detection</h3>
+          <p>A Python and OpenCV video pipeline with a custom CNN-BiLSTM to detect Egyptian fruit bat movement — frames for posture, sequence for movement over time.</p>
+        </div>
+        <div class="go"><a href="https://github.com/ranbri/bat-movement-detection" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="card">
-        <h3>Bat movement detection</h3>
-        <p>6-credit university project. A Python and OpenCV video pipeline with a custom CNN-BiLSTM to detect Egyptian fruit bat movement, frames for posture, sequence for movement over time.</p>
-        <p><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">CNN-BiLSTM</span></p>
-        <a href="https://github.com/ranbri/bat-movement-detection" target="_blank" rel="noopener">View on GitHub →</a>
+
+      <article class="row">
+        <div class="kind mono">Automation</div>
+        <div>
+          <h3>Support triage, and a Triage API</h3>
+          <p>Small, checkable projects. An n8n support-triage workflow with HMAC-signed webhooks, duplicate protection, Postgres records, and Slack alerts — 7 automated tests running in CI. A Node Triage API with 5 tests and a Dockerfile.</p>
+        </div>
+        <div class="go"><a href="https://github.com/ranbri/support-triage-n8n" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="card">
-        <h3>Support triage and Triage API</h3>
-        <p>Small, checkable automation projects. An n8n support-triage workflow with HMAC-signed webhooks, duplicate protection, Postgres records, and Slack alerts, with 7 automated tests running in CI. A Node Triage API with 5 tests and a Dockerfile.</p>
-        <p><span class="tag">n8n</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Automated tests</span></p>
-        <a href="https://github.com/ranbri/support-triage-n8n" target="_blank" rel="noopener">support-triage-n8n →</a>
-      </article>
-      <article class="card">
-        <h3>Earlier full-stack projects</h3>
-        <p>Dizzy Bank, an online banking app built with Angular, Node.js, and MongoDB, with customer and admin roles. Free Fall, a vacation booking site built with React, Node.js, and SQL, with subscriptions and an admin view.</p>
-        <p><span class="tag">Angular</span><span class="tag">React</span><span class="tag">MongoDB</span><span class="tag">MySQL</span></p>
-        <a href="https://github.com/ranbri" target="_blank" rel="noopener">More on GitHub →</a>
+
+      <article class="row">
+        <div class="kind mono">Earlier work</div>
+        <div>
+          <h3>Dizzy Bank · Free Fall</h3>
+          <p>Full-stack course projects: an online banking app in Angular, Node.js, and MongoDB with customer and admin roles; a vacation booking site in React, Node.js, and SQL with subscriptions and an admin view.</p>
+        </div>
+        <div class="go"><a href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
     </div>
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
-    <p class="sub">What I build with, and what I ran support operations with.</p>
-    <div class="skills">
-      <article class="card">
-        <h3>Web and code</h3>
-        <p>TypeScript, React, Angular, JavaScript, Node.js, Express, Redux, HTML5, CSS3, Python, Java (basic), PHP, REST APIs, HTTP, webhooks, Git, jQuery, Bootstrap, Materialize, Postman, Passport.</p>
-      </article>
-      <article class="card">
-        <h3>Data</h3>
-        <p>SQL, MySQL, MongoDB, PostgreSQL, Looker with AI-assisted SQL, dashboards, KPI reporting, Datadog.</p>
-      </article>
-      <article class="card">
-        <h3>Automation and AI</h3>
-        <p>Claude Code daily, Google Apps Script, Slack workflows, n8n, Intercom, Aircall including admin, Monday.com, Docker, Linux, SSH, homelab services.</p>
-      </article>
-    </div>
+    <div class="sec-head"><span class="no mono">03</span><h2>Skills</h2></div>
+    <table class="skills">
+      <tr>
+        <th class="mono">Web and code</th>
+        <td><b>TypeScript, React,</b> Angular, JavaScript, Node.js, Express, Redux, HTML5, CSS3, Python, Java (basic), PHP, REST APIs, HTTP, webhooks, Git, jQuery, Bootstrap, Materialize, Postman, Passport</td>
+      </tr>
+      <tr>
+        <th class="mono">Data</th>
+        <td>SQL, <b>MySQL, MongoDB,</b> PostgreSQL, Looker with AI-assisted SQL, dashboards, KPI reporting, Datadog</td>
+      </tr>
+      <tr>
+        <th class="mono">Automation and AI</th>
+        <td><b>Claude Code, daily.</b> Google Apps Script, Slack workflows, n8n, Intercom, Aircall including admin, Monday.com, Docker, Linux, SSH, homelab services</td>
+      </tr>
+    </table>
   </section>
 
   <section id="education">
-    <h2>Education</h2>
-    <div class="edu">
-      <article class="card">
-        <h3>BSc Biology, Tel Aviv University</h3>
-        <p>Graduated 2025. Python, data science, and bioinformatics, including the 10-credit HEP alignment project and the 6-credit bat movement project above.</p>
-      </article>
-      <article class="card">
-        <h3>Full Stack Web Development, John Bryce</h3>
-        <p>Six-month course, 2019, finished with a 96 average. TypeScript, React, Angular, Node.js, MySQL, MongoDB, and the rest of the stack listed above.</p>
-      </article>
-    </div>
-    <p class="sub" style="margin-top:18px">Languages: English bilingual, Hebrew native.</p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="sub">Based in Lisbon, Portugal. EU citizen, no sponsorship needed. Open to internal tools, support automation, AI enablement, and junior software roles, remote in Europe or hybrid in Lisbon.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:barilanran@gmail.com">barilanran@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
+    <div class="sec-head"><span class="no mono">04</span><h2>Education</h2></div>
+    <div class="edu" style="margin-top:28px">
+      <div>
+        <h3>BSc Biology — Tel Aviv University, 2025</h3>
+        <p>Python, data science, and bioinformatics, including the 10-credit HEP alignment project and the 6-credit bat movement project above.</p>
+        <h3>Full Stack Web Development — John Bryce, 2019</h3>
+        <p>Six-month course, finished with a 96 average. TypeScript, React, Angular, Node.js, MySQL, MongoDB, and the rest of the stack listed above.</p>
+      </div>
+      <div class="side">
+        <p class="mono" style="color:var(--green)">Languages</p>
+        <p>English — bilingual, since age twelve.<br>Hebrew — native.</p>
+        <p class="mono" style="color:var(--green);margin-top:26px">Based</p>
+        <p>Lisbon, Portugal.<br>EU citizen (Portugal).<br>No sponsorship needed.</p>
+      </div>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="wrap">
-    <span>© Ran Bar Ilan, Lisbon.</span>
-    <span>Built structured and clear, like the code.</span>
+  <div class="closing" id="contact">
+    <p class="mono" style="color:var(--green)">Contact</p>
+    <h2>Internal tools, support automation, AI enablement — or a junior software seat where building is the job.</h2>
+    <p>Remote in Europe, or hybrid in Lisbon. If the work is making a team's day measurably less manual, that is the work I have been doing for four years.</p>
+    <p class="links">
+      <a href="mailto:barilanran@gmail.com">barilanran@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
+    </p>
   </div>
-</footer>
 
-<script>
-(function(){
-  var btn=document.getElementById('themeBtn');
-  function sync(){btn.textContent=document.documentElement.dataset.theme==='dark'?'Light':'Dark';}
-  btn.addEventListener('click',function(){
-    document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    sync();
-  });
-  sync();
-})();
-</script>
+  <footer>
+    <span>© Ran Bar Ilan, Lisbon.</span>
+    <span>Structured and clear, like the code.</span>
+  </footer>
+
+</div>
 </body>
 </html>
