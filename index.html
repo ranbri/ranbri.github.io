@@ -1,398 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ran Bar Ilan </title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-        crossorigin="anonymous"></script>
-
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="main.css">
-    <link rel='icon' href='favicon.ico' type='image/x-icon' />
-    <link href="//db.onlinewebfonts.com/c/bd317adf74e5e7e564eb61ce9926cc6d?family=Gotham" rel="stylesheet"
-        type="text/css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="//db.onlinewebfonts.com/c/9a2bc11be56851dde98c1b49302cc21a?family=Gotham+Medium" rel="stylesheet"
-        type="text/css" />
-    <link href="//db.onlinewebfonts.com/c/0923ee644c97a87d70269aa80a6f1e79?family=The+Historia+Demo" rel="stylesheet"
-        type="text/css" />
-    <meta name="google-site-verification" content="9P7lBLkCpxEcZAig0uq5LQzN-YUIhlLA37V1Gj3avcg" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ran Bar Ilan — Internal Tools, Automation & AI</title>
+<meta name="description" content="Ran Bar Ilan, Lisbon. Internal tools developer and support automation specialist. Four years at Wolt building the tools support teams ran on.">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#10161f; --card:#141c28; --card2:#182233;
+  --text:#e8eef6; --muted:#9fb0c3; --line:#243144;
+  --accent:#5ec8a5; --accent2:#6aa8ff; --chip:#1b2839;
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --bg:#f6f8fb; --bg2:#eef3f8; --card:#ffffff; --card2:#f2f6fb;
+  --text:#16202e; --muted:#5a6b7f; --line:#dbe4ef;
+  --accent:#0e8a63; --accent2:#2563eb; --chip:#e8f0f8;
+  --shadow:0 18px 50px rgba(30,50,80,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 60%),radial-gradient(800px 420px at -10% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--text)}
+.brand span{color:var(--accent)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--text);text-decoration:none}
+button.theme{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center;padding:64px 0 44px}
+.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;margin:0 0 12px}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:1.18rem;color:var(--muted);margin:0 0 18px;max-width:38em}
+.lede strong{color:var(--text)}
+.personality{border-left:3px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);margin:22px 0}
+.personality strong{color:var(--text)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06231a}
+html[data-theme="light"] .btn.primary{color:#fff}
+.photo{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:var(--bg2)}
+.photo figcaption{color:var(--muted);font-size:.92rem;margin-top:12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 54px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+section{padding:34px 0}
+h2{font-size:1.9rem;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card.featured{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.card h3{margin:0 0 8px;font-size:1.2rem}
+.card p{color:var(--muted);margin:0 0 12px}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:.82rem;margin:0 6px 6px 0}
+.timeline{display:grid;gap:14px}
+.role{display:grid;grid-template-columns:190px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.role .when{color:var(--accent);font-weight:700;font-size:.92rem}
+.role h3{margin:0 0 6px}
+.role p,.role li{color:var(--muted)}
+.role ul{margin:8px 0 0;padding-left:18px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skills .card p{margin:0}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 48px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:42px}
+  .photo{max-width:340px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid,.skills,.edu{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:6px}
+  .links{display:none}
+}
+</style>
 </head>
-
 <body>
-    <header>
-        <div class="left-circ">
-            <img src="images/Group 1953.svg" alt="">
-        </div>
-        <div class="circle-img">
-            <img src="images/Group 1951.svg" alt="">
-        </div>
-        <div class="menu-toggler">
-            <div class="bar half start"></div>
-            <div class="bar"></div>
-            <div class="bar half end"></div>
-        </div>
-        <nav class="top-nav">
-            <ul class="nav-list">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Ran Bar Ilan<span>.</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">Light</button>
+  </div>
+</header>
 
-                <li>
-                    <a href="#about" class="nav-link">About</a>
-
-                </li>
-                <li>
-                    <a href="#projects" class="nav-link">Projects</a>
-
-                </li>
-                <li>
-                    <a href="#services" class="nav-link">Education</a>
-
-                </li>
-                <li>
-                    <a href="#skills" class="nav-link">Skills</a>
-
-                </li>
-                <li>
-                    <a href="#experience" class="nav-link">Employment</a>
-
-                </li>
-
-            </ul>
-        </nav>
-        <div class="mode">
-            <i class="far fa-lightbulb " id="lightbulb" onclick="toggleLightMode()"></i>
-        </div>
-        <div class="landing-text">
-
-
-            <h1>Ran Bar Ilan</h1>
-            <h6 class="text-light">FullStack Web Developer </h6>
-            <div class="scrolldown">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-
-    </header>
-
-    <section class="about" id="about">
-        <div class="container">
-            <div class="profile-img">
-                <img src="images/profile.jpg" data-aos="fade-up" data-aos-delay="300ms">
-
-            </div>
-            <div class="skills-img">
-                <img src="images/blackball.svg" alt="">
-            </div>
-
-            <div class="about-details" data-aos="fade-up" data-aos-delay="300ms">
-                <div class="about-heading">
-                    <h1 class="text-muted">About</h1>
-                </div>
-                <br>
-                <h3> Hi! I'm Ran </h3>
-                <br>
-                <p class="text-muted">
-                    An aspiring FullStack developer looking for my next job.
-
-                    <br>
-                    <br>
-                    <a href="#resume" class="cta link-info" style="text-decoration: underline;">Checkout my Resume</a>
-                </p>
-                <br>
-
-
-                <div class="social-media">
-                    <ul class="nav-list">
-                        <li>
-                            <a href="https://www.linkedin.com/in/ran-bar-ilan/" class="icon-link">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/ranbri" class="icon-link">
-                                <i class="fab fa-github-square"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="rawown@gmail.com" class="icon-link">
-                                <i class="far fa-envelope-open"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-heading">
-                <h1>Projects</h1>
-                <br>
-                <br>
-                <label>
-                    <img class="logo-img" src="./images/angular.svg" alt="Angular-logo">
-                    <img class="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-                        alt="React-Logo">
-                    <img class="logo-img" src="./images/nodejs.svg" class="wider-img" alt="NodeJs-Logo">
-                    <img class="logo-img" src="https://cdn.worldvectorlogo.com/logos/html-1.svg" alt="HTML-Logo">
-                    <img class="logo-img" src="https://static.cdnlogo.com/logos/c/18/css.svg" alt="CSS-Logo">
-                    <img class="logo-img"
-                        src="https://camo.githubusercontent.com/c38bf4a44750bd9b576a2259a5074dd277d63f0a412b5b1f31f54e516711ef5b/687474703a2f2f736173732d6c616e672e636f6d2f6173736574732f696d672f7374796c6567756964652f7365616c2d636f6c6f722d61656630333534632e706e67"
-                        alt="Scss-Logo">
-                    <img class="logo-img"
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1024px-Unofficial_JavaScript_logo_2.svg.png"
-                        alt="JS-Logo">
-                    <img class="logo-img" src="./images/jquery-icon.svg" class="wider-img" alt="NodeJs-Logo">
-                    <img class="logo-img" src="https://cdn.worldvectorlogo.com/logos/typescript.svg" alt="TS-Logo">
-                    <img class="logo-img" src="./images/mongodb.svg" alt="MongoDB-Logo">
-                    <img class="logo-img" src="./images/sql.png" alt="SQL">
-                </label>
-            </div>
-            <div class="my-projects container" data-aos="fade-right" data-aos-delay="100ms">
-                <div class="row">
-                    <!-- ----------------Dizzy---------------- -->
-                    <div class="col-12 col-xl-6 dizzy">
-                        <div class="card border-light mb-3 ">
-                            <img src="/images/projects/dizzy.png"
-                                style="width:100% !important; height:100% !important; ; height:240px !important;"
-                                class="card-img-top" alt="...">
-                            <div class="card-body">
-                                <h3 class="card-title text-danger">Dizzy - My Online Bank</h3>
-                                <p class="card-text text-secondary">
-                                    Dizzy is a web based banking app for those who struggle with complicated finacncial.
-                                    <br>
-                                    it works like any bank! only we don't try to steal and we have the lowest interest
-                                    rate out there!
-                                    here u can be a customer or an admin and basically do any banking stuff u could do
-                                    at ur bank.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <h4 style="text-decoration: underline;" class="text-center">
-                                    <a href="https://github.com/ranbri/Dizzy-Bank" class="link-primary">
-                                        Dizzy Bank</a>
-                                </h4>
-                            </div>
-                            <div class="card-footer text-center">
-                                <img class="display-img" src="./images/angular.svg" alt="Angular-logo">
-                                <img class="display-img" src="https://cdn.worldvectorlogo.com/logos/html-1.svg"
-                                    alt="HTML-Logo">
-                                <img class="display-img"
-                                    src="https://camo.githubusercontent.com/c38bf4a44750bd9b576a2259a5074dd277d63f0a412b5b1f31f54e516711ef5b/687474703a2f2f736173732d6c616e672e636f6d2f6173736574732f696d672f7374796c6567756964652f7365616c2d636f6c6f722d61656630333534632e706e67"
-                                    alt="Scss-Logo">
-                                <img class="display-img" src="./images/nodejs.svg" class="wider-img" alt="NodeJs-Logo">
-                                <img class="display-img" src="./images/mongodb.svg" alt="MongoDB-Logo">
-                            </div>
-                        </div>
-                    </div>
-                    <!-- ----------------BIT|ER---------------- -->
-                    <div class="col-12 col-xl-6">
-                        <div class="card border-light mb-3 biter">
-                            <img src="/images/projects/Biter.png"
-                                style="width:100% !important; height:240px !important;" class="card-img-top" alt="...">
-                            <div class="card-body">
-                                <h3 class="card-title text-danger">BIT|ER - Online Coin Trade.</h3>
-                                <p class="card-text text-secondary">
-                                    The best tool for your online crypto trading!
-                                    what can it do? search specific stocks, Display specified
-                                    coin information for 3 different "gold" currencies and
-                                    See realtime graph on coin value for up to 5 coins.
-                                </p>
-                            </div>
-                            <div class="card-footer">
-                                <h4 style="text-decoration: underline;" class="text-center">
-                                    <a href="https://github.com/ranbri/Online-Coin-Trade" class="link-primary">
-                                        BIT|ER Trade</a>
-                                </h4>
-                            </div>
-                            <div class="card-footer text-center">
-                                <img class="display-img" src="https://cdn.worldvectorlogo.com/logos/html-1.svg"
-                                    alt="HTML-Logo">
-                                <img class="display-img" src="https://static.cdnlogo.com/logos/c/18/css.svg"
-                                    alt="CSS-Logo">
-                                <img class="display-img" src="./images/jquery-icon.svg" class="wider-img"
-                                    alt="NodeJs-Logo">
-                                <img class="display-img"
-                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/1024px-Unofficial_JavaScript_logo_2.svg.png"
-                                    alt="JS-Logo">
-                            </div>
-                        </div>
-                    </div>
-                    <!-- ----------------Free Fall---------------- -->
-                    <div class="col-12 col-xl-6">
-                        <div class="card border-light mb-3 freeFall">
-                            <img src="/images/projects/free-fall.png"
-                                style="width:100% !important; height:240px !important;" class="card-img-top" alt="...">
-                            <div class="card-body">
-                                <h3 class="card-title text-danger">Free Fall - Vacation Project</h3>
-                                <p class="card-text text-secondary">
-                                    the go to website for finding a great vacation for great prices.
-                                    u can view vacation bundles, subscribe to a vacation. or as an admin
-                                    add new vacation, edit existing vacation, delete vacation and see how
-                                    many people subscribe to a vacation.
-                                </p>
-                                <br>
-
-                            </div>
-                            <br>
-                            <div class="card-footer">
-                                <h4 style="text-decoration: underline;" class="text-center">
-                                    <a href="https://github.com/ranbri/Free-Fall" class="link-primary">
-                                        Free Fall Vacations</a>
-                                </h4>
-                            </div>
-                            <div class="card-footer text-center">
-                                <img class="display-img"
-                                    src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
-                                    alt="React-Logo">
-                                <img class="display-img" src="https://cdn.worldvectorlogo.com/logos/html-1.svg"
-                                    alt="HTML-Logo">
-                                <img class="display-img" src="https://static.cdnlogo.com/logos/c/18/css.svg"
-                                    alt="CSS-Logo">
-                                <img class="display-img" src="./images/nodejs.svg" class="wider-img" alt="NodeJs-Logo">
-                                <img class="display-img" src="./images/sql.png" alt="SQL">
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-    </section>
-
-
-    <section class="services" id="services">
-
-        <div class="container">
-            <div class="services-img">
-                <img src="images/Rectangle 5651.svg" alt="">
-            </div>
-            <div class="section-heading">
-                <h1>Education</h1>
-                <h6>Knowledge has a beginning but no end..</h6>
-            </div>
-
-            <div class="my-education" data-aos="fade-right" data-aos-delay="100ms">
-
-                <div class="education" data-date="Jul 19 - Jan 20" data-aos="fade-right" data-aos-delay="600ms">
-
-                    <h3>Fullstack Web - John Bryce</h3>
-                    <p class="text-light">
-                        A 6 months FullStack Web developer course with emphasis on Javascript
-                        React.TS, Angular8, Single Page Application NodeJS MySQL and Much more.
-                        The course is built to teach u how to be a developer and how to align with the standards
-                        of the industry, how to solve complex problems without previous knowledge and how to think
-                        outside the box.
-                        React.TS, Angular8, Single Page Application NodeJS MySQL and Much more.
-                        <br> I graduated with a score average of 96.
-                    </p>
-                    <br>
-
-                </div>
-
-
-
-            </div>
-
-        </div>
-        </div>
-    </section>
-
-    <section class="skills" id="skills">
-        <div class="skills-container">
-            <div class="section-heading">
-                <h1>My Skills</h1>
-                <h6>what i can do</h6>
-            </div>
-            <h4 id="click">Click</h4>
-            <i class="fas fa-arrow-down"></i>
-            <div class="my-skills" data-aos="fade-right" data-aos-delay="100ms">
-
-                <table id="skills-table" data-aos-delay="300ms">
-                    <tr>
-
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <section class="experience" id="experience">
-        <div class="container">
-            <div class="section-heading">
-                <h1>Employment</h1>
-                <h6>My Employment History</h6>
-            </div>
-            <div class="timeline text-info" id="timeline">
-                <ul>
-                    <li class="date" data-date="Dec 2015 - Aug 2018" data-aos="fade-up" data-aos-duration="300ms">
-                        <h1>Military Service, Bardelas Battalion</h1>
-                        <p>Varies Jobs including: Combat Soldier, Strategy and Field Control Commander, Logistics and
-                            Discipline.
-                            07 Gun Proficiency.
-                        </p>
-                        <br>
-                        <a href="https://www.idf.il/" class="cta">Website</a>
-                    </li>
-                    <li class="date" data-date="Apr 2019   - &nbsp; Feb 2020" data-aos="fade-up"
-                        data-aos-duration="300ms">
-                        <h1>Floor Supervisor, Hamburg TLD</h1>
-                        <p>Floor Supervisor (Restaurant) – Managing a team, controlling the workflow of the Restaurant
-                            and all the financial transactions.
-                            Managing all the staff including Servers, Delivery, Kitchen Etc.
-                            Making sure the Restaurant is running as smooth as Possible.
-                        </p>
-                        <br>
-                        <a href="https://hamburg.co.il/" class="cta">Website</a>
-                    </li>
-                    <li class="date" data-date="Dec 2020 - Sep 2021 " data-aos="fade-up" data-aos-duration="300ms">
-                        <h1>independent , Wolt Enterprise </h1>
-                        <p>Delivery Solutions – provided delivery solutions to the international company Wolt as an
-                            independent freelancer.
-                        </p>
-                        <br>
-                        <a href="https://wolt.com/en/isr/tel-aviv/?tab=featured" class="cta">Website</a>
-                    </li>
-                </ul>
-                <div class="contact-img">
-                    <img src="images/Group 1956.svg" alt="">
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <footer class="copyright" id="copyright">
-        <div class="up" id="up">
-            <i class="fas fa-chevron-up text-light"></i>
-        </div>
-        <p>&copy; RBI &copy;</p>
-    </footer>
-    <div class="resume" id="resume">
-
-        <div style="position: relative; width: 100%; height: 0; padding-top: 141.4286%;
- padding-bottom: 48px; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-            <iframe loading="lazy"
-                style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-                src="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAE8X4os6Js&#x2F;view?embed"
-                allowfullscreen="allowfullscreen" allow="fullscreen">
-            </iframe>
-        </div>
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Lisbon, Portugal · EU citizen</p>
+      <h1>Internal tools.<br>Automation. AI.</h1>
+      <p class="lede">I am <strong>Ran Bar Ilan</strong>. For four years at <strong>Wolt</strong> I went from front-line support to building the internal tools and automations support teams ran on, promoted three times because those tools worked.</p>
+      <div class="personality">
+        <strong>I am really into making things efficient.</strong><br>
+        I am very organized, so my code needs to be structured and clear.
+        I like knowing my role in depth, so I can do it to a high standard.
+        I work seamlessly with AI, using it as a tool, not a cheat sheet, and I check its output before trusting it.
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:barilanran@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <figure class="photo">
+      <img src="https://ranbri.github.io/images/profile.jpg" alt="Portrait of Ran Bar Ilan">
+      <figcaption>Support operations, internal tools, and AI-assisted development.</figcaption>
+    </figure>
+  </div>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="main.js"></script>
+  <div class="stats" aria-label="Highlights">
+    <div class="stat"><b>~60</b><span>customer interactions a day as a support associate</span></div>
+    <div class="stat"><b>250</b><span>support associates using my chat-transfer system</span></div>
+    <div class="stat"><b>30 → 60</b><span>associates per shift lead, helped enable by tooling</span></div>
+    <div class="stat"><b>4 years</b><span>at Wolt, four roles, three promotions</span></div>
+  </div>
+
+  <section id="work">
+    <h2>Wolt, 2022 to 2026</h2>
+    <p class="sub">Support and building were never separate jobs for me. I built tools nobody asked for, verified them with users and data, and when I was stuck I asked early, because clear instructions are part of being efficient.</p>
+    <div class="timeline">
+      <article class="role">
+        <div class="when">Dec 2025 – Nov 2026</div>
+        <div>
+          <h3>Support Automation Specialist</h3>
+          <ul>
+            <li>Built a Slack and Google Apps Script chat-transfer system used by about 250 support associates, with pooled lead approvals, live flags for transfer abuse and overload, and every action logged with a date.</li>
+            <li>Found multiple breaches in our internal operations site, including MongoDB injections and server errors, reported them, and got them fixed. I look beyond my own scope.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">May – Nov 2025</div>
+        <div>
+          <h3>Shift Lead</h3>
+          <ul>
+            <li>Responsible for up to 150 associates per shift.</li>
+            <li>Built the Shift Lead toolbox in Google Sheets: buttons creating dashboards and views, live monitoring of every associate, and fast calculations, with guides so leads could run the shift without me.</li>
+            <li>Looker dashboards with AI-assisted SQL, and Datadog dashboards and alerts.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">Apr 2024 – May 2025</div>
+        <div>
+          <h3>Special Projects Associate</h3>
+          <ul>
+            <li>Built a full internal-tools toolbox in Google Sheets: a prebuilt message builder, a dictionary and link page with a projects roster, and a feedback tool.</li>
+            <li>No API access, so I fed Looker data in with scheduled email packages and a routine refresh. Looker only updated every four hours, so the data was already hours old. I built around that limit instead of pretending it was real-time.</li>
+            <li>Intercom bot QA, submitting fixes and checking the bot against real conversations, plus KPI dashboards. Aircall admin, profiles, credentials, and access.</li>
+            <li>Tooling like this helped enable one shift lead to look after about 60 associates instead of about 30.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="role">
+        <div class="when">Jul 2022 – Apr 2024</div>
+        <div>
+          <h3>Customer Support Associate</h3>
+          <p>Front-line support in Intercom and Aircall, about 60 interactions a day, written and spoken. I started building efficiency improvements, which led to promotion into special projects. Go-to technical contact for my team, as in every team after it.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="sub">Real use cases first. If I built it, I use it, test it, and debug it when it breaks.</p>
+    <div class="grid">
+      <article class="card featured">
+        <h3>Workbench</h3>
+        <p>An offline, self-hosted DIY project log I designed, built with Claude Code, and use daily. One page per build: materials, numbered steps, stock log, updates, notes, links, and attached files. Template import and export, a component catalog, LAN access from phone or tablet, and a Mac menu-bar launcher. It exists because DIY builds lose their notes, parts, and files. Workbench keeps each build in one place, on my own machine, with my own data.</p>
+        <p><span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">Claude Code</span><span class="tag">Self-hosted</span><span class="tag">Offline</span></p>
+        <a href="https://github.com/ranbri/workbench" target="_blank" rel="noopener">github.com/ranbri/workbench →</a>
+      </article>
+      <article class="card">
+        <h3>HEP alignment scoring</h3>
+        <p>10-credit university project in Python. Implemented a published multiple-sequence-alignment quality score: an AACH amino-acid hierarchy tree, per-column scoring with gap handling, FASTA parsing, and CSV export, validated over about 400 alignments. The published data did not add up. I spotted it, asked my professor early, and he confirmed the data was wrong.</p>
+        <p><span class="tag">Python</span><span class="tag">Bioinformatics</span><span class="tag">Algorithms</span></p>
+        <a href="https://github.com/ranbri/hep-alignment-scoring" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Bat movement detection</h3>
+        <p>6-credit university project. A Python and OpenCV video pipeline with a custom CNN-BiLSTM to detect Egyptian fruit bat movement, frames for posture, sequence for movement over time.</p>
+        <p><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">CNN-BiLSTM</span></p>
+        <a href="https://github.com/ranbri/bat-movement-detection" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Support triage and Triage API</h3>
+        <p>Small, checkable automation projects. An n8n support-triage workflow with HMAC-signed webhooks, duplicate protection, Postgres records, and Slack alerts, with 7 automated tests running in CI. A Node Triage API with 5 tests and a Dockerfile.</p>
+        <p><span class="tag">n8n</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Automated tests</span></p>
+        <a href="https://github.com/ranbri/support-triage-n8n" target="_blank" rel="noopener">support-triage-n8n →</a>
+      </article>
+      <article class="card">
+        <h3>Earlier full-stack projects</h3>
+        <p>Dizzy Bank, an online banking app built with Angular, Node.js, and MongoDB, with customer and admin roles. Free Fall, a vacation booking site built with React, Node.js, and SQL, with subscriptions and an admin view.</p>
+        <p><span class="tag">Angular</span><span class="tag">React</span><span class="tag">MongoDB</span><span class="tag">MySQL</span></p>
+        <a href="https://github.com/ranbri" target="_blank" rel="noopener">More on GitHub →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">What I build with, and what I ran support operations with.</p>
+    <div class="skills">
+      <article class="card">
+        <h3>Web and code</h3>
+        <p>TypeScript, React, Angular, JavaScript, Node.js, Express, Redux, HTML5, CSS3, Python, Java (basic), PHP, REST APIs, HTTP, webhooks, Git, jQuery, Bootstrap, Materialize, Postman, Passport.</p>
+      </article>
+      <article class="card">
+        <h3>Data</h3>
+        <p>SQL, MySQL, MongoDB, PostgreSQL, Looker with AI-assisted SQL, dashboards, KPI reporting, Datadog.</p>
+      </article>
+      <article class="card">
+        <h3>Automation and AI</h3>
+        <p>Claude Code daily, Google Apps Script, Slack workflows, n8n, Intercom, Aircall including admin, Monday.com, Docker, Linux, SSH, homelab services.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <article class="card">
+        <h3>BSc Biology, Tel Aviv University</h3>
+        <p>Graduated 2025. Python, data science, and bioinformatics, including the 10-credit HEP alignment project and the 6-credit bat movement project above.</p>
+      </article>
+      <article class="card">
+        <h3>Full Stack Web Development, John Bryce</h3>
+        <p>Six-month course, 2019, finished with a 96 average. TypeScript, React, Angular, Node.js, MySQL, MongoDB, and the rest of the stack listed above.</p>
+      </article>
+    </div>
+    <p class="sub" style="margin-top:18px">Languages: English bilingual, Hebrew native.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Based in Lisbon, Portugal. EU citizen, no sponsorship needed. Open to internal tools, support automation, AI enablement, and junior software roles, remote in Europe or hybrid in Lisbon.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:barilanran@gmail.com">barilanran@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/ranbarilan" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ranbri" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Ran Bar Ilan, Lisbon.</span>
+    <span>Built structured and clear, like the code.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn');
+  function sync(){btn.textContent=document.documentElement.dataset.theme==='dark'?'Light':'Dark';}
+  btn.addEventListener('click',function(){
+    document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    sync();
+  });
+  sync();
+})();
+</script>
 </body>
-
 </html>
