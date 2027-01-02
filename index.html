@@ -104,8 +104,16 @@ footer{border-top:1px solid var(--line);padding:34px 8vw;display:flex;justify-co
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.scroll{animation:none}.card,.btn,.mail,.socials a{transition:none}}
 </style>
+<style>
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#6ee7e0,#f472b6,#facc15);transform-origin:0 50%;transform:scaleX(0);z-index:999}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 40%,rgba(110,231,224,.22),transparent 35%),radial-gradient(circle at 75% 60%,rgba(244,114,182,.18),transparent 38%),radial-gradient(circle at 55% 85%,rgba(250,204,21,.12),transparent 35%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.card{transform-origin:50% 100%}
+.featured img{transform-origin:50% 50%}
+</style>
 </head>
-<body id="home">
+<body id="home"><div id="progress"></div>
 <header>
 <a class="logo" href="#home"><span class="mark">RB</span><span>Ran Bar Ilan<small>AI Engineer</small></span></a>
 <nav>
@@ -249,31 +257,46 @@ window.addEventListener('scroll',toggleTop,{passive:true});toggleTop();
 (function(){
  if(!window.gsap||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  gsap.registerPlugin(ScrollTrigger);
- gsap.from('header',{y:-60,autoAlpha:0,duration:.8,ease:'power3.out'});
- gsap.from('.logo .mark',{rotation:-180,scale:0,duration:1,ease:'back.out(1.7)',delay:.2});
- gsap.timeline({defaults:{ease:'power3.out'}})
-  .from('.hero h1',{y:90,autoAlpha:0,duration:1})
-  .from('.hero .sub',{y:50,autoAlpha:0,duration:.8},'-=.55')
-  .from('.hero .where',{y:30,autoAlpha:0,duration:.7},'-=.45')
-  .from('.hero .scroll',{autoAlpha:0,duration:.6},'-=.3');
- gsap.to('.hero h1',{yPercent:-18,autoAlpha:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ gsap.from('header',{y:-70,autoAlpha:0,duration:.9,ease:'power3.out'});
+ // Pinned Apple-style hero: name grows, drifts, fades as you scroll; fully reversible scrub
+ gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=110%',scrub:1,pin:true,anticipatePin:1}})
+  .fromTo('.hero h1',{scale:.82,y:60,autoAlpha:0,letterSpacing:'-.04em'},{scale:1,y:0,autoAlpha:1,letterSpacing:'0em',duration:1,ease:'power2.out'})
+  .fromTo('.hero .sub',{y:70,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'-=.45')
+  .fromTo('.hero .where',{y:45,autoAlpha:0},{y:0,autoAlpha:1,duration:.6},'-=.35')
+  .to('.hero:before',{rotate:18,scale:1.25,duration:1.4,ease:'none'},0)
+  .to('.hero h1',{scale:1.55,y:-90,autoAlpha:0,filter:'blur(10px)',duration:1,ease:'power2.in'},'+=.25')
+  .to('.hero .sub,.hero .where,.hero .scroll',{y:-70,autoAlpha:0,duration:.8,ease:'power2.in'},'<');
+ // Mouse parallax hero
+ document.querySelector('.hero').addEventListener('mousemove',function(e){
+  var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  gsap.to('.hero .sub',{x:x*18,duration:.6,ease:'power2.out',overwrite:'auto'});
+  gsap.to('.hero .where',{x:x*-12,y:y*8,duration:.6,ease:'power2.out',overwrite:'auto'});
+ });
+ // Section titles scrub in/out both directions
  document.querySelectorAll('section .big,section h2').forEach(function(el){
-  gsap.from(el,{x:-70,autoAlpha:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+  gsap.fromTo(el,{x:-90,autoAlpha:0,skewX:-6},{x:0,autoAlpha:1,skewX:0,ease:'none',scrollTrigger:{trigger:el,start:'top 95%',end:'top 55%',scrub:1}});
  });
- gsap.from('.col',{y:80,autoAlpha:0,rotation:2,duration:.9,stagger:.15,ease:'back.out(1.4)',scrollTrigger:{trigger:'#expertise .cols',start:'top 80%'}});
- gsap.from('.quote',{scale:.92,autoAlpha:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:'.quote',start:'top 85%'}});
- gsap.from('.featured img',{y:60,autoAlpha:0,scale:.96,duration:1,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'.featured',start:'top 82%'}});
+ // Expertise columns rise/tilt with scroll, reverse on way up
+ gsap.fromTo('.col',{y:130,autoAlpha:0,rotationX:18,transformPerspective:900},{y:0,autoAlpha:1,rotationX:0,stagger:.18,ease:'none',scrollTrigger:{trigger:'#expertise .cols',start:'top 95%',end:'top 35%',scrub:1}});
+ gsap.fromTo('.quote',{scale:.9,autoAlpha:0,filter:'blur(6px)'},{scale:1,autoAlpha:1,filter:'blur(0px)',ease:'none',scrollTrigger:{trigger:'.quote',start:'top 95%',end:'top 55%',scrub:1}});
+ // Featured screenshots zoom like product shots
+ document.querySelectorAll('.featured img').forEach(function(img){
+  gsap.fromTo(img,{scale:.82,y:90,autoAlpha:.25,borderRadius:'28px'},{scale:1,y:0,autoAlpha:1,borderRadius:'12px',ease:'none',scrollTrigger:{trigger:img,start:'top 100%',end:'top 35%',scrub:1}});
+ });
+ // Cards: scrubbed depth entrance + hover lift
  document.querySelectorAll('.card').forEach(function(card,i){
-  gsap.from(card,{y:90,autoAlpha:0,rotation:i%2?1.5:-1.5,duration:.85,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 92%'}});
-  card.addEventListener('mouseenter',function(){gsap.to(card,{y:-8,scale:1.015,duration:.35,ease:'power2.out'});});
-  card.addEventListener('mouseleave',function(){gsap.to(card,{y:0,scale:1,duration:.45,ease:'power2.out'});});
+  gsap.fromTo(card,{y:120,autoAlpha:0,rotationX:12,scale:.94,transformPerspective:1000},{y:0,autoAlpha:1,rotationX:0,scale:1,ease:'none',scrollTrigger:{trigger:card,start:'top 100%',end:'top 55%',scrub:1}});
+  card.addEventListener('mouseenter',function(){gsap.to(card,{y:-10,scale:1.02,duration:.35,ease:'power2.out'});});
+  card.addEventListener('mouseleave',function(){gsap.to(card,{y:0,scale:1,duration:.5,ease:'power2.out'});});
  });
- gsap.from('details',{x:70,autoAlpha:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#experience',start:'top 75%'}});
- gsap.from('#contact h2, #contact .ask, #contact .mail, #contact .socials a',{y:50,autoAlpha:0,duration:.8,stagger:.12,ease:'back.out(1.5)',scrollTrigger:{trigger:'#contact',start:'top 80%'}});
- gsap.to('footer',{autoAlpha:1,duration:1,scrollTrigger:{trigger:'footer',start:'top 95%'}});
+ // Experience rows slide scrub
+ gsap.fromTo('details',{x:110,autoAlpha:0},{x:0,autoAlpha:1,stagger:.15,ease:'none',scrollTrigger:{trigger:'#experience',start:'top 85%',end:'top 25%',scrub:1}});
+ // Contact finale scale reveal
+ gsap.fromTo('#contact .contact',{scale:.88,y:90,autoAlpha:0},{scale:1,y:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:'#contact',start:'top 95%',end:'top 40%',scrub:1}});
  document.querySelectorAll('nav a').forEach(function(a){
-  a.addEventListener('mouseenter',function(){gsap.to(a,{y:-3,duration:.2});});
-  a.addEventListener('mouseleave',function(){gsap.to(a,{y:0,duration:.25});});
+  a.addEventListener('mouseenter',function(){gsap.to(a,{y:-3,scale:1.06,duration:.2});});
+  a.addEventListener('mouseleave',function(){gsap.to(a,{y:0,scale:1,duration:.25});});
  });
 })();
 </script>
