@@ -345,7 +345,7 @@ window.addEventListener('scroll',toggleTop,{passive:true});toggleTop();
 })();
 // Lenis smooth scroll + GSAP sync
 if(window.Lenis&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- var lenis=new Lenis({duration:1.35,smoothWheel:true});
+ var lenis=window.__lenis=new Lenis({duration:1.35,smoothWheel:true});
  lenis.on('scroll',ScrollTrigger.update);
  gsap.ticker.add(function(time){lenis.raf(time*1000);});
  gsap.ticker.lagSmoothing(0);
@@ -361,4 +361,14 @@ if(window.Lenis&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduce
  });
 }
 </script>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script><script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+ a.addEventListener('click',function(e){
+  var target=document.querySelector(a.getAttribute('href'));if(!target)return;
+  e.preventDefault();
+  if(window.__lenis){window.__lenis.scrollTo(target,{duration:2.2,easing:function(x){return 1-Math.pow(1-x,4);}});}
+  else{target.scrollIntoView({behavior:'smooth'});}
+ });
+});
+</script>
+</body></html>
