@@ -260,13 +260,10 @@ window.addEventListener('scroll',toggleTop,{passive:true});toggleTop();
  gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
  gsap.from('header',{y:-70,autoAlpha:0,duration:.9,ease:'power3.out'});
  // Pinned Apple-style hero: name grows, drifts, fades as you scroll; fully reversible scrub
+ gsap.from('.hero h1,.hero .sub,.hero .where',{y:60,autoAlpha:0,duration:1,stagger:.15,ease:'power3.out',clearProps:'all'});
  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=110%',scrub:1,pin:true,anticipatePin:1}})
-  .fromTo('.hero h1',{scale:.82,y:60,autoAlpha:0,letterSpacing:'-.04em'},{scale:1,y:0,autoAlpha:1,letterSpacing:'0em',duration:1,ease:'power2.out'})
-  .fromTo('.hero .sub',{y:70,autoAlpha:0},{y:0,autoAlpha:1,duration:.7},'-=.45')
-  .fromTo('.hero .where',{y:45,autoAlpha:0},{y:0,autoAlpha:1,duration:.6},'-=.35')
-  .to('.hero:before',{rotate:18,scale:1.25,duration:1.4,ease:'none'},0)
-  .to('.hero h1',{scale:1.55,y:-90,autoAlpha:0,filter:'blur(10px)',duration:1,ease:'power2.in'},'+=.25')
-  .to('.hero .sub,.hero .where,.hero .scroll',{y:-70,autoAlpha:0,duration:.8,ease:'power2.in'},'<');
+  .fromTo('.hero h1',{scale:1,y:0,autoAlpha:1,filter:'blur(0px)'},{scale:1.55,y:-90,autoAlpha:0,filter:'blur(10px)',duration:1,ease:'power2.in'},0)
+  .fromTo('.hero .sub,.hero .where,.hero .scroll',{y:0,autoAlpha:1},{y:-70,autoAlpha:0,duration:.8,ease:'power2.in'},0);
  // Mouse parallax hero
  document.querySelector('.hero').addEventListener('mousemove',function(e){
   var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
