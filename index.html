@@ -136,7 +136,7 @@ img,canvas{max-width:100vw}
 </head>
 <body id="home"><div id="progress"></div><canvas id="gl"></canvas>
 <header>
-<a class="logo" href="#home"><span class="mark">RB</span><span>Ran Bar Ilan<small>AI Engineer</small></span></a>
+<a class="logo" href="#home"><span class="mark">RBI</span><span>Ran Bar Ilan<small>AI Engineer</small></span></a>
 <nav>
 <a href="#home"><span class="slash">//</span> home<sup>01</sup></a>
 <a href="#expertise"><span class="slash">//</span> expertise<sup>02</sup></a>
@@ -258,8 +258,8 @@ img,canvas{max-width:100vw}
 </div>
 </div></section>
 
-<footer><span>&copy; 2026 Ran Bar Ilan &middot; Lisbon, Portugal</span>
-<span>RB &middot; internal tools, automation &amp; AI</span></footer>
+<footer><span>&copy; <span id="year"></span> Ran Bar Ilan &middot; Lisbon, Portugal</span>
+<span>RBI &middot; internal tools, automation &amp; AI</span></footer>
 <a class="top" href="#home" aria-label="Back to top">&uarr;</a>
 <script>
 document.getElementById('showMore').addEventListener('click',function(){
@@ -361,4 +361,4 @@ if(window.Lenis&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduce
  });
 }
 </script>
-</body></html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
