@@ -112,8 +112,14 @@ footer{border-top:1px solid var(--line);padding:34px 8vw;display:flex;justify-co
 .card{transform-origin:50% 100%}
 .featured img{transform-origin:50% 50%}
 </style>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.85}
+body{background:#050607}
+.hero h1 .ch{display:inline-block;will-change:transform,opacity}
+.card{transform-style:preserve-3d}
+</style>
 </head>
-<body id="home"><div id="progress"></div>
+<body id="home"><div id="progress"></div><canvas id="gl"></canvas>
 <header>
 <a class="logo" href="#home"><span class="mark">RB</span><span>Ran Bar Ilan<small>AI Engineer</small></span></a>
 <nav>
@@ -296,5 +302,48 @@ window.addEventListener('scroll',toggleTop,{passive:true});toggleTop();
   a.addEventListener('mouseleave',function(){gsap.to(a,{y:0,scale:1,duration:.25});});
  });
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+// Lusion-inspired WebGL flow field background
+(function(){
+ var c=document.getElementById('gl'),gl=c.getContext('webgl');if(!gl)return;
+ function rs(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;gl.viewport(0,0,c.width,c.height);}rs();addEventListener('resize',rs);
+ var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ var fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
+ float n(vec2 p){return sin(p.x)*cos(p.y);}
+ void main(){vec2 uv=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);vec2 p=uv;
+  for(int i=1;i<6;i++){float f=float(i);p.x+=.28/f*sin(f*2.1*p.y+t*.35+m.x);p.y+=.28/f*cos(f*1.9*p.x-t*.28+m.y);}
+  float v=n(p*2.4+s);
+  vec3 col=mix(vec3(.02,.03,.04),vec3(.05,.55,.55),smoothstep(-.4,.9,v));
+  col=mix(col,vec3(.65,.18,.45),smoothstep(.35,1.2,n(p*1.7-t*.2))*.55);
+  col=mix(col,vec3(.85,.65,.15),pow(max(0.,v),5.)*.35);
+  float d=length(uv-m);col+=vec3(.1,.35,.35)*exp(-d*2.2);
+  gl_FragColor=vec4(col,1.);}`;
+ function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ var R=gl.getUniformLocation(pr,'r'),T=gl.getUniformLocation(pr,'t'),M=gl.getUniformLocation(pr,'m'),S=gl.getUniformLocation(pr,'s');
+ var mx=0,my=0;addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=-(e.clientY/innerHeight-.5)*2;});
+ (function loop(ts){gl.uniform2f(R,c.width,c.height);gl.uniform1f(T,ts*.001);gl.uniform2f(M,mx,my);gl.uniform1f(S,scrollY*.0015);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(loop);})(0);
+})();
+// Lenis smooth scroll + GSAP sync
+if(window.Lenis&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var lenis=new Lenis({duration:1.35,smoothWheel:true});
+ lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(function(time){lenis.raf(time*1000);});
+ gsap.ticker.lagSmoothing(0);
+ // Split hero name into letters, wave in, scrub out
+ var h=document.querySelector('.hero h1');
+ if(h&&!h.querySelector('.ch')){h.innerHTML=h.textContent.split('').map(function(ch){return '<span class="ch">'+(ch===' '?'&nbsp;':ch)+'</span>';}).join('');}
+ gsap.from('.hero h1 .ch',{y:120,rotationX:-90,autoAlpha:0,stagger:.045,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'});
+ // 3D tilt cards following cursor
+ document.querySelectorAll('.card').forEach(function(card){
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   gsap.to(card,{rotationY:x*10,rotationX:-y*10,transformPerspective:900,duration:.4,ease:'power2.out'});});
+  card.addEventListener('mouseleave',function(){gsap.to(card,{rotationX:0,rotationY:0,duration:.7,ease:'elastic.out(1,.5)'});});
+ });
+}
 </script>
 </body></html>
